@@ -15,5 +15,14 @@ def idw(grid):
     for row in grid:
         new_grid.append(row.copy()) #row.copy() does create a copy fo the actual row of the original grid and new_grid.append() inserts this row to the new raster
 
-
+   # Find the missing values and their position
+    for i, row in enumerate(grid):
+        for j, element in enumerate(row):
+             if element is None:
+                  print(i, j) #print the position of the missing value
+   
+   
     return new_grid
+
+# Calling the function
+result = idw(example_input)
