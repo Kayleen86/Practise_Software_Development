@@ -19,7 +19,17 @@ def idw(grid):
     for i, row in enumerate(grid):
         for j, element in enumerate(row):
              if element is None:
-                  print(i, j) #print the position of the missing value
+
+
+                  #Find the known values
+                  for k, row2 in enumerate(grid):
+                        for l, value in enumerate(row2):
+                             if value is not None:
+
+
+                                  # Calculate the Euclidean distance
+                                  d = ((i - k) ** 2 + (j - l) ** 2) ** 0.5
+                                  print(d)
    
    
     return new_grid
