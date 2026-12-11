@@ -15,7 +15,7 @@ def idw(grid):
     # Create a new grid as said in the instructions
     result_grid = []
     for row in grid:
-        result_grid.append(row.copy())
+        result_grid.append(row.copy()) #Copys each row of the orignal grid + pastes it into the new grid
 
     p = 2 # The power parameter
 
@@ -35,14 +35,14 @@ def idw(grid):
                             # Calculate the Euclidean distance
                             distance = math.sqrt((i-k)**2 + (j-l)**2)
 
-                            # Calculate the weight
+                            # Calculate the weight based on the inverse distance
                             weight = 1 / distance**p
 
-                            # Sum of weighted values and weights
-                            sum_values += weight * value
-                            sum_weights += weight
+                            # Sum of weighted values and weights (Numerator & Denominator IDW formula)
+                            sum_values += weight * value # short for sum_values = sum_values + weight * value
+                            sum_weights += weight #short for sum_weights = sum_weights + weight
 
-                # Calculate the IDW value
+                # IDW Formula 
                 result_grid[i][j] = sum_values / sum_weights
 
     return result_grid
@@ -52,7 +52,6 @@ result = idw(example_input)
 
 # Printing the result
 #print(result)
-
 
 # Better look
 for row in result:
